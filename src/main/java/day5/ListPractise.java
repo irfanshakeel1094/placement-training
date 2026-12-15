@@ -21,8 +21,10 @@ public class ListPractise {
 //        fun.sumOfList(list);
         int[] arr = {3,2,4,5,6};
         List list = fun.build(arr);
-        fun.sumOfEvenAndOdd(list);
-        fun.maxOfLL(list);
+//        fun.sumOfEvenAndOdd(list);
+//        fun.maxOfLL(list);
+        fun.midOfLL(list);
+        
 
     }
     static class List{
@@ -185,6 +187,15 @@ public class ListPractise {
                 temp = temp.next;
             }
             System.out.println(minval);
+        }
+        void midOfLL(List head){
+            List slow = head;
+            List fast = head;
+            while(fast != null && fast.next!=null){
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+            System.out.println(slow.data);
         }
     }
 }
