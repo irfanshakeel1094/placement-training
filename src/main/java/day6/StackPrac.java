@@ -33,6 +33,21 @@ public class StackPrac {
         }
         return stack[top--];
     }
+    static int[] maxelem(int[] arr){
+        int[] res = new int[arr.length];
+        int[] stack = new int[arr.length];
+        int top = -1;
+        for(int i = arr.length-1; i>=0; i--){
+            while(top!=-1 && stack[top]<= arr[i]){
+                top--;
+            }
+            if(top == -1){
+                res[i] = -1;
+            }else{
+                res[i] = stack[top];
+            }stack[top++] = arr[i];
+        }return res;
+    }
 }
 class MyStack{
     int[] arr;
